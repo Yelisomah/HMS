@@ -9,7 +9,7 @@
   -moz-osx-font-smoothing: grayscale;
   font-weight: 400;
   --navy: #15364b;
-  --teal: #138a88;
+  --teal: #3dff94;
   --muted: #687d89;
   --line: #dce6e9;
   --sidebar-width: 252px;
@@ -53,7 +53,8 @@ a:hover {
 
 .auth-card {
   width: min(100%, 460px);
-  padding: 38px 42px 30px;
+  /* padding: 38px 42px 30px; */
+  padding: 2rem;
   border: 1px solid rgba(216, 229, 232, 0.9);
   border-radius: 20px;
   background: #fff;
@@ -96,16 +97,18 @@ a:hover {
 }
 
 .auth-heading {
-  margin: 38px 0 27px;
+  padding: 38px 0 27px;
+
 }
 
 .eyebrow {
   margin: 0 0 9px;
   color: var(--teal);
-  font-size: 11px;
+  font-size: 32px;
   font-weight: 750;
   letter-spacing: 0.13em;
   text-transform: uppercase;
+  text-align: center;
 }
 
 .auth-heading h1,
@@ -115,7 +118,7 @@ a:hover {
   font-size: clamp(25px, 5vw, 31px);
   font-weight: 700;
   letter-spacing: -0.045em;
-  line-height: 1.2;
+  line-height: .5;
 }
 
 .auth-heading > p:last-child {
@@ -160,6 +163,48 @@ a:hover {
 
 .auth-card input::placeholder {
   color: #9aabb3;
+}
+
+.password-field {
+  position: relative;
+  margin-bottom: 19px;
+}
+
+.auth-card .password-field input {
+  margin-bottom: 0;
+  padding-right: 52px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  transform: translateY(-50%);
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  background: #f0f7f7;
+  color: var(--teal);
+}
+
+.password-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
 }
 
 .auth-card input:focus,
@@ -219,6 +264,7 @@ a:hover {
 }
 
 .primary-button:focus-visible,
+.password-toggle:focus-visible,
 .quiet-button:focus-visible,
 .text-button:focus-visible,
 a:focus-visible {

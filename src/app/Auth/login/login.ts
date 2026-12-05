@@ -14,12 +14,15 @@ export class Login {
   private readonly router = inject(Router);
 
   readonly form = new FormGroup({
-    mode: new FormControl<'staffNumber' | 'username'>('staffNumber', { nonNullable: true }),
     identifier: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
     password: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
   });
   readonly submitting = signal(false);
-  readonly error = signal(typeof window.history.state?.['authNotice'] === 'string' ? (window.history.state['authNotice'] as string) : '');
+  readonly error = signal(
+    typeof window.history.state?.['authNotice'] === 'string'
+      ? (window.history.state['authNotice'] as string)
+      : '',
+  );
   readonly showPassword = signal(false);
 
   submit(): void {
@@ -27,11 +30,16 @@ export class Login {
       this.form.markAllAsTouched();
       return;
     }
-    const { mode, identifier, password } = this.form.getRawValue();
+    const { identifier, password } = this.form.getRawValue();
+    const value = identifier.trim();
+    const credentials = value.includes('@')
+      ? { username: value, password }
+      : { staffNumber: value, password };
     this.submitting.set(true);
     this.error.set('');
-    this.auth.login({ [mode]: identifier.trim(), password }).subscribe({
-      next: (user) => void this.router.navigateByUrl(user.mustChangePassword ? '/app/account' : '/app'),
+    this.auth.login(credentials).subscribe({
+      next: (user) =>
+        void this.router.navigateByUrl(user.mustChangePassword ? '/app/account' : '/app'),
       error: (e: unknown) => {
         this.error.set(errorMessage(e, 'Sign-in failed. Check your details and try again.'));
         this.submitting.set(false);
