@@ -13,7 +13,7 @@ import { pretty, tone } from '../shared/ui';
   <section class="dashboard-view">
     <div class="page-heading">
       <div>
-        <p class="eyebrow">Hospital workspace</p>
+        <!-- <p class="eyebrow">Hospital workspace</p> -->
         <h1>Good day{{ name() ? ', ' + name() : '' }}</h1>
         <p class="dashboard-intro">{{ intro() }}</p>
       </div>

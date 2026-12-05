@@ -200,13 +200,26 @@ export function rolesFromClaims(claims: Record<string, unknown>): string[] {
   return roles;
 }
 
-function userFromClaims(claims: Record<string, unknown>): SessionUser {
+export function userFromClaims(claims: Record<string, unknown>): SessionUser {
   const username = str(claims['username'] ?? claims['preferred_username'] ?? claims['sub']);
   const roles = rolesFromClaims(claims);
+  const composedName = [
+    claims['given_name'] ?? claims['firstName'],
+    claims['middle_name'] ?? claims['middleName'],
+    claims['family_name'] ?? claims['lastName'],
+  ]
+    .map(str)
+    .filter(Boolean)
+    .join(' ');
+  const accountName = str(claims['username'] ?? claims['preferred_username'] ?? claims['email']);
   return {
     id: str(claims['userId'] ?? claims['uid'] ?? claims['id'] ?? claims['sub']),
     username,
-    name: str(claims['name'] ?? claims['fullName']) || username,
+    name:
+      str(claims['name'] ?? claims['fullName'] ?? claims['displayName']) ||
+      composedName ||
+      accountName ||
+      'Staff',
     email: str(claims['email']),
     staffNumber: str(claims['staffNumber']),
     picture: str(claims['picture'] ?? claims['pictureUrl'] ?? claims['avatarUrl']),
