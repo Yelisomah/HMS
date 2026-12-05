@@ -13,7 +13,7 @@ import { pretty, tone } from '../shared/ui';
   template: `
   <section class="dashboard-view">
     <div class="page-heading">
-      <div><p class="eyebrow">Hospital workspace</p><h1>Check-in queue</h1><p class="dashboard-intro">Everyone currently checked in, in queue order.</p></div>
+      <div><h1>Check-in queue</h1><p class="dashboard-intro">Everyone currently checked in, in queue order.</p></div>
       <button class="primary-button inline-button" type="button" (click)="load()" [disabled]="loading()">Refresh</button>
     </div>
 

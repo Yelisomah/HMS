@@ -1588,3 +1588,217 @@ textarea{margin-bottom:10px;resize:vertical}
     padding: 15px;
   }
 }
+
+.invite-user-card {
+  max-width: 880px;
+  overflow: hidden;
+  margin: 0 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgba(24, 54, 71, 0.045);
+}
+
+.invite-user-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 24px 28px;
+  border-bottom: 1px solid #e8eef0;
+  background: linear-gradient(110deg, #f8fcfb, #fff);
+}
+
+.invite-user-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  background: #e4f5ef;
+  color: #167c69;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.invite-user-heading .eyebrow {
+  margin: 0 0 5px;
+  color: #17847f;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-align: left;
+}
+
+.invite-user-heading h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 18px;
+  letter-spacing: -0.025em;
+}
+
+.invite-user-heading p:last-child {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.invite-form-section {
+  padding: 22px 28px 26px;
+}
+
+.invite-access-section {
+  border-top: 1px solid #e8eef0;
+}
+
+.invite-form-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.invite-form-section-heading h3 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 13px;
+}
+
+.invite-form-section-heading > span {
+  color: #9aabb3;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+.invite-form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 18px;
+}
+
+.invite-form-fields label {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+  color: #405967;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.invite-form-fields input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 450;
+}
+
+.invite-form-fields input::placeholder {
+  color: #9aabb3;
+}
+
+.invite-form-fields input:focus {
+  border-color: #3aaba0;
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(58, 171, 160, 0.13);
+}
+
+.invite-form-fields small {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 450;
+  line-height: 1.45;
+}
+
+.invite-user-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 17px 28px;
+  border-top: 1px solid #e8eef0;
+  background: #f8fbfb;
+}
+
+.invite-user-actions > span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.invite-user-actions > span b {
+  color: #b34444;
+}
+
+.invite-submit {
+  min-width: 180px;
+  min-height: 42px;
+  padding: 0 16px;
+  font-size: 12px;
+}
+
+.invite-validation {
+  margin: 0 28px 16px;
+}
+
+.app-shell[data-theme='dark'] .invite-user-card,
+.app-shell[data-theme='dark'] .invite-form-fields input {
+  border-color: #344650;
+  background: #1a2a33;
+  color: #dce7ed;
+}
+
+.app-shell[data-theme='dark'] .invite-user-heading {
+  border-color: #344650;
+  background: linear-gradient(110deg, #1d3038, #1a2a33);
+}
+
+.app-shell[data-theme='dark'] .invite-access-section,
+.app-shell[data-theme='dark'] .invite-user-actions {
+  border-color: #344650;
+}
+
+.app-shell[data-theme='dark'] .invite-user-actions {
+  background: #17262e;
+}
+
+.app-shell[data-theme='dark'] .invite-form-fields label {
+  color: #b7c7cf;
+}
+
+.app-shell[data-theme='dark'] .invite-user-icon {
+  background: #1c3c40;
+  color: #75e3c5;
+}
+
+@media (max-width: 640px) {
+  .invite-user-heading,
+  .invite-form-section {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .invite-form-fields {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .invite-user-actions {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 16px 18px;
+  }
+
+  .invite-submit {
+    width: 100%;
+  }
+
+  .invite-validation {
+    margin: 0 18px 16px;
+  }
+}

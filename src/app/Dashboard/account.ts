@@ -10,7 +10,7 @@ import { HmsApi } from '../core/api/hms-api';
   imports: [ReactiveFormsModule],
   template: `
   <section class="dashboard-view">
-    <div class="page-heading"><div><p class="eyebrow">Hospital workspace</p><h1>My account</h1><p class="dashboard-intro">Your sign-in details and password.</p></div></div>
+    <div class="page-heading"><div><h1>My account</h1><p class="dashboard-intro">Your sign-in details and password.</p></div></div>
     @if (user(); as u) {
       @if (u.mustChangePassword) { <p class="notice warn" role="alert">You are using a temporary password. Please choose a new one now.</p> }
       <section class="panel-block"><h2>Profile</h2>
