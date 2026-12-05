@@ -29,10 +29,6 @@
   </nav>
 
   <div class="sidebar-bottom">
-    <div class="sidebar-help">
-      <span class="help-mark" aria-hidden="true">?</span>
-      <div><strong>Need assistance?</strong><span>Contact IT support</span></div>
-    </div>
     <a class="sidebar-profile" routerLink="/app/account" (click)="closeMenu.emit()">
       @if (user()?.picture) {
         <img class="user-avatar" [src]="user()!.picture" alt="" />
