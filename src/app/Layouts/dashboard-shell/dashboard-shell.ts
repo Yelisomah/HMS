@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { ThemeService } from '../../core/theme.service';
 import { Sidebar } from '../sidebar/sidebar';
 import { Topbar } from '../topbar/topbar';
 
@@ -7,7 +8,7 @@ import { Topbar } from '../topbar/topbar';
   selector: 'app-dashboard-shell',
   imports: [RouterOutlet, Sidebar, Topbar],
   template: `
-    <div class="app-shell">
+    <div class="app-shell" [attr.data-theme]="theme.theme()">
       <app-sidebar [open]="sidebarOpen()" (closeMenu)="sidebarOpen.set(false)" />
       <div class="shell-main">
         <app-topbar (menuToggle)="sidebarOpen.set(!sidebarOpen())" />
@@ -17,5 +18,6 @@ import { Topbar } from '../topbar/topbar';
   `,
 })
 export class DashboardShell {
+  readonly theme = inject(ThemeService);
   readonly sidebarOpen = signal(false);
 }

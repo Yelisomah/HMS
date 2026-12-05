@@ -12,7 +12,9 @@ export interface SessionUser {
   id: string;
   username: string;
   name: string;
+  email: string;
   staffNumber: string;
+  picture: string;
   /** All normalized roles from the token. */
   roles: readonly string[];
   /** Primary normalized role for display. */
@@ -40,7 +42,8 @@ export class AuthService {
   login(credentials: LoginRequest): Observable<SessionUser> {
     return this.api.post<LoginResponse>(ENDPOINTS.auth.login, credentials).pipe(
       map((res) => {
-        if (!res?.accessToken) throw new Error(res?.message || 'Sign-in failed. Check your details and try again.');
+        if (!res?.accessToken)
+          throw new Error(res?.message || 'Sign-in failed. Check your details and try again.');
         const user = userFromClaims(decodeJwt(res.accessToken));
         if (!user.id || !user.roles.length) {
           throw new Error('The server returned a token without a readable user ID and role.');
@@ -55,15 +58,17 @@ export class AuthService {
   refresh(): Observable<string> {
     const refreshToken = sessionStorage.getItem(REFRESH_KEY);
     if (!refreshToken) return throwError(() => new Error('No refresh token'));
-    this.refreshing$ ??= this.api.post<LoginResponse>(ENDPOINTS.auth.refresh, { refreshToken }).pipe(
-      map((res) => {
-        if (!res?.accessToken) throw new Error('Refresh failed');
-        this.saveTokens(res.accessToken, res.refreshToken ?? refreshToken);
-        return res.accessToken;
-      }),
-      finalize(() => (this.refreshing$ = null)),
-      shareReplay({ bufferSize: 1, refCount: false }),
-    );
+    this.refreshing$ ??= this.api
+      .post<LoginResponse>(ENDPOINTS.auth.refresh, { refreshToken })
+      .pipe(
+        map((res) => {
+          if (!res?.accessToken) throw new Error('Refresh failed');
+          this.saveTokens(res.accessToken, res.refreshToken ?? refreshToken);
+          return res.accessToken;
+        }),
+        finalize(() => (this.refreshing$ = null)),
+        shareReplay({ bufferSize: 1, refCount: false }),
+      );
     return this.refreshing$;
   }
 
@@ -118,8 +123,11 @@ export class AuthService {
   }
 }
 
-export function hasRole(roles: string | readonly string[] | undefined, ...names: string[]): boolean {
-  const actual = (typeof roles === 'string' ? [roles] : roles ?? []).map(normalizeRole);
+export function hasRole(
+  roles: string | readonly string[] | undefined,
+  ...names: string[]
+): boolean {
+  const actual = (typeof roles === 'string' ? [roles] : (roles ?? [])).map(normalizeRole);
   return names.some((name) => actual.includes(normalizeRole(name)));
 }
 
@@ -127,7 +135,7 @@ export function decodeJwt(token: string): Record<string, unknown> {
   try {
     const payload = token.split('.')[1] ?? '';
     const base64 = payload.replace(/-/g, '+').replace(/_/g, '/');
-    const padded = base64 + '='.repeat((4 - base64.length % 4) % 4);
+    const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
     const json = decodeURIComponent(
       atob(padded)
         .split('')
@@ -146,7 +154,11 @@ function str(value: unknown): string {
 }
 
 function normalizeRole(role: string): string {
-  return role.trim().replace(/^ROLE_/i, '').replace(/[\s-]+/g, '_').toUpperCase();
+  return role
+    .trim()
+    .replace(/^ROLE_/i, '')
+    .replace(/[\s-]+/g, '_')
+    .toUpperCase();
 }
 
 export function rolesFromClaims(claims: Record<string, unknown>): string[] {
@@ -176,11 +188,13 @@ export function rolesFromClaims(claims: Record<string, unknown>): string[] {
   add(claims['scope'], true);
 
   const realmAccess = claims['realm_access'];
-  if (realmAccess && typeof realmAccess === 'object') add((realmAccess as Record<string, unknown>)['roles']);
+  if (realmAccess && typeof realmAccess === 'object')
+    add((realmAccess as Record<string, unknown>)['roles']);
   const resourceAccess = claims['resource_access'];
   if (resourceAccess && typeof resourceAccess === 'object') {
     for (const resource of Object.values(resourceAccess as Record<string, unknown>)) {
-      if (resource && typeof resource === 'object') add((resource as Record<string, unknown>)['roles']);
+      if (resource && typeof resource === 'object')
+        add((resource as Record<string, unknown>)['roles']);
     }
   }
   return roles;
@@ -193,9 +207,12 @@ function userFromClaims(claims: Record<string, unknown>): SessionUser {
     id: str(claims['userId'] ?? claims['uid'] ?? claims['id'] ?? claims['sub']),
     username,
     name: str(claims['name'] ?? claims['fullName']) || username,
+    email: str(claims['email']),
     staffNumber: str(claims['staffNumber']),
+    picture: str(claims['picture'] ?? claims['pictureUrl'] ?? claims['avatarUrl']),
     roles,
     role: roles[0] ?? '',
-    mustChangePassword: claims['temporaryPassword'] === true || claims['mustChangePassword'] === true,
+    mustChangePassword:
+      claims['temporaryPassword'] === true || claims['mustChangePassword'] === true,
   };
 }

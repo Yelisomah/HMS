@@ -33,6 +33,22 @@
       <span class="help-mark" aria-hidden="true">?</span>
       <div><strong>Need assistance?</strong><span>Contact IT support</span></div>
     </div>
+    <a class="sidebar-profile" routerLink="/app/account" (click)="closeMenu.emit()">
+      @if (user()?.picture) {
+        <img class="user-avatar" [src]="user()!.picture" alt="" />
+      } @else {
+        <span class="user-avatar" aria-hidden="true">{{ initials }}</span>
+      }
+      <span class="sidebar-profile-copy">
+        <strong>{{ label }}</strong>
+        <span>{{ user()?.role || 'View profile' }}</span>
+      </span>
+      <span class="sidebar-profile-arrow" aria-hidden="true">›</span>
+    </a>
+    <button class="sidebar-logout" type="button" (click)="signOut()">
+      <span aria-hidden="true">↪</span>
+      Sign out
+    </button>
     <!-- <span class="sidebar-version">HMS · Hospital workspace</span> -->
   </div>
 </aside>

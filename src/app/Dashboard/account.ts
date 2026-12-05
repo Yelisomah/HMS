@@ -16,6 +16,7 @@ import { HmsApi } from '../core/api/hms-api';
       <section class="panel-block"><h2>Profile</h2>
         <dl class="kv">
           <dt>Name</dt><dd>{{ u.name || '—' }}</dd><dt>Username</dt><dd>{{ u.username || '—' }}</dd>
+          <dt>Email</dt><dd>{{ u.email || '—' }}</dd>
           <dt>Staff number</dt><dd>{{ u.staffNumber || '—' }}</dd><dt>Role</dt><dd>{{ u.role || '—' }}</dd>
         </dl></section>
     }

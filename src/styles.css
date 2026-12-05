@@ -1070,3 +1070,224 @@ textarea{margin-bottom:10px;resize:vertical}
 .bed-free{border-style:dashed;color:var(--muted);background:#fafcfb}
 :focus-visible{outline:3px solid #f0b429;outline-offset:2px}
 @media (max-width:640px){.banner-alerts{align-items:flex-start}.occ{grid-template-columns:90px 1fr 40px}}
+
+.theme-toggle {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--navy);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.theme-toggle > span:first-child {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.topbar-user {
+  border-radius: 22px;
+}
+
+.topbar-user:hover .topbar-email {
+  color: var(--navy);
+}
+
+.user-avatar {
+  overflow: hidden;
+  flex: 0 0 auto;
+  object-fit: cover;
+}
+
+.sidebar-profile {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: inherit;
+}
+
+.sidebar-profile:hover {
+  background: #f3f8f8;
+  color: var(--navy);
+}
+
+.sidebar-profile-copy {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 3px;
+}
+
+.sidebar-profile-copy strong,
+.sidebar-profile-copy span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-profile-copy strong {
+  color: var(--navy);
+  font-size: 11px;
+}
+
+.sidebar-profile-copy span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.sidebar-profile-arrow {
+  color: var(--muted);
+  font-size: 20px;
+}
+
+.sidebar-logout {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: #9b3b3b;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 650;
+  text-align: left;
+}
+
+.sidebar-logout:hover {
+  border-color: #e3b4b4;
+  background: #fff7f6;
+}
+
+.app-shell[data-theme='dark'] {
+  color-scheme: dark;
+  color: #dce7ed;
+  background: #111c23;
+  --navy: #e3edf2;
+  --muted: #a3b3bd;
+  --line: #344650;
+  --teal: #49d9b8;
+}
+
+.app-shell[data-theme='dark'] .app-sidebar,
+.app-shell[data-theme='dark'] .app-topbar {
+  border-color: #293943;
+  background: rgba(23, 36, 44, 0.97);
+}
+
+.app-shell[data-theme='dark'] .app-shell,
+.app-shell[data-theme='dark'] .shell-content {
+  background: #111c23;
+}
+
+.app-shell[data-theme='dark'] .sidebar-link,
+.app-shell[data-theme='dark'] .topbar-email {
+  color: #b7c7cf;
+}
+
+.app-shell[data-theme='dark'] .sidebar-link:hover,
+.app-shell[data-theme='dark'] .sidebar-profile:hover {
+  background: #22343e;
+  color: #edf5f8;
+}
+
+.app-shell[data-theme='dark'] .sidebar-link-active,
+.app-shell[data-theme='dark'] .sidebar-link-active:hover {
+  background: #1c3c40;
+  color: #75e3c5;
+}
+
+.app-shell[data-theme='dark'] .sidebar-help,
+.app-shell[data-theme='dark'] .panel-block,
+.app-shell[data-theme='dark'] .loading-message,
+.app-shell[data-theme='dark'] .stat-card,
+.app-shell[data-theme='dark'] .panel-card,
+.app-shell[data-theme='dark'] .workspace-list,
+.app-shell[data-theme='dark'] .table-wrap,
+.app-shell[data-theme='dark'] .banner,
+.app-shell[data-theme='dark'] .spark,
+.app-shell[data-theme='dark'] .bed,
+.app-shell[data-theme='dark'] .dashboard-card,
+.app-shell[data-theme='dark'] .dashboard-header,
+.app-shell[data-theme='dark'] .quiet-button,
+.app-shell[data-theme='dark'] .theme-toggle,
+.app-shell[data-theme='dark'] .sidebar-logout,
+.app-shell[data-theme='dark'] .search,
+.app-shell[data-theme='dark'] input,
+.app-shell[data-theme='dark'] select,
+.app-shell[data-theme='dark'] textarea,
+.app-shell[data-theme='dark'] .form-row input,
+.app-shell[data-theme='dark'] .form-row select,
+.app-shell[data-theme='dark'] .stack input {
+  border-color: #344650;
+  background-color: #1a2a33;
+  color: #dce7ed;
+}
+
+.app-shell[data-theme='dark'] .sidebar-profile {
+  border-color: #344650;
+}
+
+.app-shell[data-theme='dark'] .sidebar-logout {
+  color: #f1a3a3;
+}
+
+.app-shell[data-theme='dark'] .sidebar-logout:hover {
+  border-color: #774a4a;
+  background: #39292c;
+}
+
+.app-shell[data-theme='dark'] th {
+  background: #20313a;
+  color: #b7c7cf;
+}
+
+.app-shell[data-theme='dark'] td,
+.app-shell[data-theme='dark'] .workspace-row,
+.app-shell[data-theme='dark'] .plan,
+.app-shell[data-theme='dark'] .stat-link {
+  border-color: #293943;
+}
+
+.app-shell[data-theme='dark'] .workspace-row,
+.app-shell[data-theme='dark'] .row-meta,
+.app-shell[data-theme='dark'] .bed-free {
+  background-color: #1a2a33;
+}
+
+.app-shell[data-theme='dark'] .banner p,
+.app-shell[data-theme='dark'] .stat-label,
+.app-shell[data-theme='dark'] .today-label,
+.app-shell[data-theme='dark'] .topbar-label,
+.app-shell[data-theme='dark'] .sidebar-help span:not(.help-mark) {
+  color: #a3b3bd;
+}
+
+.app-shell[data-theme='dark'] .user-avatar {
+  background: #1c3c40;
+  color: #75e3c5;
+}
+
+@media (max-width: 480px) {
+  .theme-toggle {
+    width: 36px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .theme-toggle-label {
+    display: none;
+  }
+}
