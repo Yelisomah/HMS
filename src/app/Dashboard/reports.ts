@@ -29,7 +29,7 @@ const daysAgo = (n: number) => { const d = new Date(); d.setDate(d.getDate() - n
   <section class="dashboard-view">
     <div class="page-heading">
       <div>
-        <p class="eyebrow">Hospital workspace</p>
+        <!-- <p class="eyebrow">Hospital workspace</p> -->
         <h1>Reports</h1>
         <p class="dashboard-intro">Operational summaries for a chosen period. Export any table as CSV.</p>
       </div>

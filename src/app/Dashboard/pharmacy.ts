@@ -43,7 +43,7 @@ export function allergyMatches(allergens: string[], drug?: Pick<Drug, 'name' | '
   <section class="dashboard-view">
     <div class="page-heading">
       <div>
-        <p class="eyebrow">Hospital workspace</p>
+        <!-- <p class="eyebrow">Hospital workspace</p> -->
         <h1>Pharmacy</h1>
         <p class="dashboard-intro">Prescriptions, dispensing and medicine stock.</p>
       </div>

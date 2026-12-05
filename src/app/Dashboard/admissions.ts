@@ -22,7 +22,7 @@ const DISCHARGE_TYPES: DischargeType[] = ['RECOVERED', 'REFERRED', 'AGAINST_MEDI
   <section class="dashboard-view">
     <div class="page-heading">
       <div>
-        <p class="eyebrow">Hospital workspace</p>
+        <!-- <p class="eyebrow">Hospital workspace</p> -->
         <h1>Admissions</h1>
         <p class="dashboard-intro">Admit registered patients to a bed, transfer them between beds and record discharge.</p>
       </div>

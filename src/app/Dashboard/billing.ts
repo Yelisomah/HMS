@@ -28,7 +28,7 @@ const STATUS_PILL: Record<InvoiceStatus, string> = { ISSUED: 'pill-amber', PARTI
   <section class="dashboard-view">
     <div class="page-heading">
       <div>
-        <p class="eyebrow">Hospital workspace</p>
+        <!-- <p class="eyebrow">Hospital workspace</p> -->
         <h1>Billing</h1>
         <p class="dashboard-intro">Invoice charges raised by consultations, admissions, pharmacy and the laboratory, and record payments.</p>
       </div>

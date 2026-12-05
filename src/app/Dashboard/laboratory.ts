@@ -29,7 +29,7 @@ const FLAG_PILL: Record<LabFlag, string> = { NORMAL: 'pill-green', LOW: 'pill-am
   <section class="dashboard-view">
     <div class="page-heading">
       <div>
-        <p class="eyebrow">Hospital workspace</p>
+        <!-- <p class="eyebrow">Hospital workspace</p> -->
         <h1>Laboratory</h1>
         <p class="dashboard-intro">Request tests, collect specimens, enter results and review them against reference ranges.</p>
       </div>

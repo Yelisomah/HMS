@@ -1291,3 +1291,300 @@ textarea{margin-bottom:10px;resize:vertical}
     display: none;
   }
 }
+
+.patient-registration {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.patient-registration .back-link {
+  margin-top: 0;
+  color: #607986;
+  font-weight: 650;
+}
+
+.patient-registration .page-heading {
+  margin: 18px 0 24px;
+}
+
+.patient-registration .page-heading .eyebrow {
+  margin-bottom: 8px;
+  color: #17847f;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-align: left;
+}
+
+.patient-registration .page-heading h1 {
+  line-height: 1.15;
+}
+
+.patient-registration .dashboard-intro {
+  margin-top: 8px;
+}
+
+.patient-registration-form {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgba(24, 54, 71, 0.045);
+}
+
+.registration-section {
+  padding: 26px 30px 30px;
+}
+
+.registration-section + .registration-section {
+  border-top: 1px solid #e8eef0;
+}
+
+.registration-section-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 23px;
+}
+
+.registration-step {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 10px;
+  background: #e8f5f3;
+  color: #147b78;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.registration-section-heading h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+
+.registration-section-heading p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.registration-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+}
+
+.registration-field {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+  color: #405967;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.registration-field input,
+.registration-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 450;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.registration-field input::placeholder {
+  color: #99a9b0;
+}
+
+.registration-field input:focus,
+.registration-field select:focus {
+  border-color: #3aaba0;
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(58, 171, 160, 0.13);
+}
+
+.registration-field-wide {
+  grid-column: 1 / -1;
+}
+
+.registration-alert {
+  margin: 0 30px 18px;
+}
+
+.registration-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 30px;
+  border-top: 1px solid #e8eef0;
+  background: #f8fbfb;
+}
+
+.registration-actions > span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.registration-submit {
+  min-width: 190px;
+  min-height: 43px;
+  padding: 0 18px;
+  font-size: 12px;
+}
+
+.registration-duplicates {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 18px;
+  padding: 18px;
+  border: 1px solid #e9c97e;
+  border-radius: 13px;
+  background: #fff9eb;
+  color: #674915;
+}
+
+.registration-duplicates-icon {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #f4e3b8;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.registration-duplicates-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.registration-duplicates h2 {
+  margin: 2px 0 5px;
+  font-size: 14px;
+}
+
+.registration-duplicates p {
+  margin: 0 0 9px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.registration-duplicate-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(103, 73, 21, 0.15);
+  color: #674915;
+  font-size: 11px;
+}
+
+.registration-duplicate-link > span:first-child {
+  display: grid;
+  gap: 3px;
+}
+
+.registration-duplicate-link small {
+  color: #806b45;
+  font-size: 10px;
+}
+
+.registration-duplicate-link > span:last-child {
+  flex: 0 0 auto;
+  font-weight: 700;
+}
+
+.registration-confirm {
+  margin-top: 10px;
+}
+
+.app-shell[data-theme='dark'] .patient-registration .back-link,
+.app-shell[data-theme='dark'] .registration-field,
+.app-shell[data-theme='dark'] .registration-actions > span {
+  color: #b7c7cf;
+}
+
+.app-shell[data-theme='dark'] .patient-registration-form,
+.app-shell[data-theme='dark'] .registration-field input,
+.app-shell[data-theme='dark'] .registration-field select {
+  border-color: #344650;
+  background: #1a2a33;
+  color: #dce7ed;
+}
+
+.app-shell[data-theme='dark'] .registration-section + .registration-section,
+.app-shell[data-theme='dark'] .registration-actions {
+  border-color: #344650;
+}
+
+.app-shell[data-theme='dark'] .registration-actions {
+  background: #17262e;
+}
+
+.app-shell[data-theme='dark'] .registration-step {
+  background: #1c3c40;
+  color: #75e3c5;
+}
+
+.app-shell[data-theme='dark'] .registration-duplicates {
+  border-color: #735b2c;
+  background: #30291c;
+  color: #f0d99e;
+}
+
+.app-shell[data-theme='dark'] .registration-duplicate-link {
+  border-color: #5d4b2a;
+  color: #f0d99e;
+}
+
+.app-shell[data-theme='dark'] .registration-duplicate-link small {
+  color: #c6b789;
+}
+
+@media (max-width: 640px) {
+  .registration-section {
+    padding: 22px 18px;
+  }
+
+  .registration-fields {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .registration-field-wide {
+    grid-column: auto;
+  }
+
+  .registration-actions {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 17px 18px;
+  }
+
+  .registration-submit {
+    width: 100%;
+  }
+
+  .registration-alert {
+    margin: 0 18px 16px;
+  }
+
+  .registration-duplicates {
+    padding: 15px;
+  }
+}

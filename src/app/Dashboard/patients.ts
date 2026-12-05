@@ -11,7 +11,9 @@ import { PatientSearchResponse } from '../core/api/api.models';
   template: `
   <section class="dashboard-view">
     <div class="page-heading">
-      <div><p class="eyebrow">Hospital workspace</p><h1>Patients</h1><p class="dashboard-intro">Search by name or phone number, or jump straight to a registration number.</p></div>
+      <div>
+        <!-- <p class="eyebrow">Hospital workspace</p> -->
+      <h1>Patients</h1><p class="dashboard-intro">Search by name or phone number, or jump straight to a registration number.</p></div>
       <a class="primary-button inline-button" routerLink="/app/patients/new">Register patient</a>
     </div>
 

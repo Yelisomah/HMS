@@ -16,7 +16,7 @@ type StatusFilter = 'ACTIVE' | 'INACTIVE' | 'ALL';
   <section class="dashboard-view">
     <div class="page-heading">
       <div>
-        <p class="eyebrow">Hospital workspace</p>
+        <!-- <p class="eyebrow">Hospital workspace</p> -->
         <h1>Staff directory</h1>
         <p class="dashboard-intro">Find colleagues by name, role or department.</p>
       </div>

@@ -18,7 +18,7 @@ const FILTERS: Filter[] = ['ALL', 'AVAILABLE', 'OCCUPIED', 'CLEANING', 'MAINTENA
   <section class="dashboard-view">
     <div class="page-heading">
       <div>
-        <p class="eyebrow">Hospital workspace</p>
+        <!-- <p class="eyebrow">Hospital workspace</p> -->
         <h1>Wards and beds</h1>
         <p class="dashboard-intro">Live bed board. Select a bed to release it after cleaning or take it out of service.</p>
       </div>

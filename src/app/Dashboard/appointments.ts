@@ -22,7 +22,7 @@ const STATUS_PILL: Record<AppointmentStatus, string> = {
   <section class="dashboard-view">
     <div class="page-heading">
       <div>
-        <p class="eyebrow">Hospital workspace</p>
+        <!-- <p class="eyebrow">Hospital workspace</p> -->
         <h1>Appointments</h1>
         <p class="dashboard-intro">Book, move and cancel appointments, and check patients in when they arrive.</p>
       </div>
